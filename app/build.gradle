@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ar.mishoras.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ar.mishoras.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // Clave fija: permite instalar versiones nuevas encima sin perder los datos.
+        release {
+            storeFile file('mishoras.keystore')
+            storePassword 'mishoras123'
+            keyAlias 'mishoras'
+            keyPassword 'mishoras123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
